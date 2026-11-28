@@ -21,6 +21,8 @@ test_gen.caches/
 *.ipr
 
 # --- Salidas de compilacion / build (Maven, Gradle, Ant, IDEA) ---
+# Un patron sin "/" inicial (target/, build/) coincide a CUALQUIER profundidad:
+# cubre runtime/target/ y mps/ClinFlow/build/ sin necesidad de **/target/.
 target/
 build/
 out/
@@ -28,6 +30,18 @@ bin/
 .gradle/
 *.class
 *.hprof
+hs_err_pid*
+replay_pid*
+
+# --- MPS multi-modulo: rutas explicitas (redundantes con las de arriba,
+#     se listan para que la auditoria del repo sea legible) ---
+mps/**/classes_gen/
+mps/**/source_gen/
+mps/**/source_gen.caches/
+mps/**/test_gen/
+mps/**/test_gen.caches/
+mps/**/build/
+mps/**/out/
 
 # --- Sistema operativo / editores ---
 .DS_Store
