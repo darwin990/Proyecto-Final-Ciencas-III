@@ -49,7 +49,7 @@ concept Tipo extends BaseConcept
 
   properties:
     string name
-    string valores          // solo para ENUM: "PENICILINA,SULFAS"
+    string valores          // dominio finito obligatorio: "0,17,18,65"
 
   references:
     Tipo[0..1] super

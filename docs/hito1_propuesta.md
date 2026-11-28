@@ -85,7 +85,7 @@ del que heredan los estados especiales.
 | 12 | `Invariante` | concreto | `BaseConcept`, `INamedConcept` | `name`, `descripcion` | `expr[1] : Expr` | `estado[0..1] : Estado` (alcance; `null` = global) |
 | 13 | `ContextoClinico` | concreto | `BaseConcept` | — | `tipos[0..n] : Tipo`, `variables[1..n] : Variable` | — |
 | 14 | `Variable` | concreto | `BaseConcept`, `INamedConcept` | `name` | — | `tipo[1] : Tipo` |
-| 15 | `Tipo` | concreto | `BaseConcept`, `INamedConcept` | `name`, `valores` (lista separada por comas, solo `ENUM`) | — | `super[0..1] : Tipo` |
+| 15 | `Tipo` | concreto | `BaseConcept`, `INamedConcept` | `name`, `valores` (**dominio finito obligatorio**, ej. `"0,17,18,65"`) | — | `super[0..1] : Tipo` |
 
 **Nota de diseño:** la *traza de simulación* **no** es un concepto del metamodelo. Es un
 artefacto que produce el razonador a partir del modelo; modelarla sería duplicar información
@@ -97,30 +97,30 @@ derivable y abriría la puerta a inconsistencias entre protocolo y traza.
 protocolo Sepsis v1
 
 contexto {
-  tipo ENTERO
-  tipo BOOLEANO
-  tipo ALERGIA super BOOLEANO valores "PENICILINA,SULFAS"
+  tipo ENTERO valores "0,17,18,65"
 
-  variable edad   : ENTERO
-  variable alergia: ALERGIA
+  variable edad : ENTERO
 }
 
-estado Triaje
-estado Observacion
-estado Tratamiento
 estadoinicial Ingreso
+estado Triaje
+estado Tratamiento
+estadofinal Derivacion resultado DERIVACION
 estadofinal Alta resultado ALTA
 
 evento evaluar
 evento administrar
+evento derivar
 evento mejorar
 
 transicion t1 Ingreso --evaluar--> Triaje
 transicion t2 Triaje --administrar--> Tratamiento [edad >= 18]
-transicion t3 Tratamiento --mejorar--> Alta
-
-invariante I1 en Tratamiento "No tratar a alérgicos a penicilina" : alergia != "PENICILINA"
+transicion t3 Triaje --derivar--> Derivacion [edad < 18]
+transicion t4 Tratamiento --mejorar--> Alta
 ```
+
+Este es el modelo `V1` del sandbox (`docs/sandbox/V1.md`): válido para los cuatro perfiles de
+edad del dominio `{0, 17, 18, 65}`.
 
 ---
 
