@@ -4,6 +4,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -84,5 +85,39 @@ class AnalizadorTest {
         String md = Generador.informe(p, r);
         assertTrue(md.contains("# Informe de análisis — Sepsis"));
         assertTrue(md.contains("VÁLIDO"));
+    }
+
+    @Test
+    @DisplayName("El contrato AdaptadorProtocolo desacopla el runtime de MPS")
+    void contratoDelAdaptador() {
+        Analizador.Resultado viaAdaptador = ClinFlow.analizar(new FakeAdapter(), "V1");
+        Analizador.Resultado directo = analizador.analizar(Fixtures.valido());
+
+        assertTrue(viaAdaptador.ok());
+        assertEquals(directo.contextos(), viaAdaptador.contextos());
+        assertEquals(directo.diagnosticos().size(), viaAdaptador.diagnosticos().size());
+    }
+
+    @Test
+    @DisplayName("Cada modelo del sandbox produce su código CF esperado")
+    void coberturaDeCodigos() {
+        FakeAdapter adaptador = new FakeAdapter();
+        Map<String, String> esperado = Map.of(
+                "I1", "CF-004",
+                "I2", "CF-001",
+                "I3", "CF-003",
+                "I4", "CF-002");
+
+        esperado.forEach((modelo, codigo) ->
+                assertTrue(ClinFlow.analizar(adaptador, modelo).contiene(codigo),
+                        modelo + " debería producir " + codigo));
+    }
+
+    @Test
+    @DisplayName("La fachada propaga el testigo de CF-003 al informe")
+    void fachadaInforme() {
+        String md = ClinFlow.informe(new FakeAdapter(), "I3");
+        assertTrue(md.contains("CON ERRORES"));
+        assertTrue(md.contains("--administrar--> Tratamiento"));
     }
 }
