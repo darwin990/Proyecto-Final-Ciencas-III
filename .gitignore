@@ -20,7 +20,8 @@ test_gen.caches/
 *.iml
 *.ipr
 
-# --- Salidas de compilacion / build (Gradle, Ant, IDEA) ---
+# --- Salidas de compilacion / build (Maven, Gradle, Ant, IDEA) ---
+target/
 build/
 out/
 bin/
