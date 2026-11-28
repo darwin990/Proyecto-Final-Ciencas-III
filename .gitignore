@@ -1,0 +1,35 @@
+# =====================================================================
+#  Proyecto DSL + Razonador (JetBrains MPS)
+#  Se versiona el MODELO (*.mps, *.mpsr, *.msd, scripts de build).
+#  NUNCA se versiona el codigo que MPS genera a partir del modelo.
+# =====================================================================
+
+# --- Codigo generado por MPS (se regenera con "Rebuild Project") ---
+classes_gen/
+source_gen/
+source_gen.caches/
+test_gen/
+test_gen.caches/
+
+# --- Estado local del IDE / workspace ---
+.mps/workspace.xml
+**/.mps/workspace.xml
+**/.mps/workspace.xml.*
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# --- Salidas de compilacion / build (Gradle, Ant, IDEA) ---
+build/
+out/
+bin/
+.gradle/
+*.class
+*.hprof
+
+# --- Sistema operativo / editores ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
