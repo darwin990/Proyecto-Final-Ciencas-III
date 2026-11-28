@@ -222,8 +222,9 @@ deducciones."
 #### 11:30–12:00 · Pruebas automatizadas (C)
 
 **Acción:** terminal, `mvn test`.
-**Resultado:** `Tests run: 7, Failures: 0, Errors: 0`.
-**Frase:** "Siete pruebas cubren las cuatro propiedades y los generadores. El caso `efectos`
+**Resultado:** `Tests run: 10, Failures: 0, Errors: 0`.
+**Frase:** "Diez pruebas cubren las cuatro propiedades, el contrato de adaptación y los
+generadores. El caso `efectos`
 es el importante: demuestra que el razonador no da falsos positivos cuando el contexto
 evoluciona."
 
@@ -292,3 +293,57 @@ que son seguros."
 - **No decir "creo que" ni "debería".** Cada afirmación se respalda con la pantalla.
 - **No saltarse el testigo.** Es la evidencia más fuerte del video: 9:50–10:50.
 - **No cerrar sin la frase de complejidad.** Es el criterio de "profundidad lógica" del curso.
+
+---
+
+## 6. Checklist de grabación
+
+### 6.1 Formato técnico
+
+- [ ] **1080p** (1920×1080), 30 fps, H.264.
+- [ ] **Micrófono** dedicado o diadema; prueba de 20 s y escucha antes de la toma buena.
+- [ ] Audio a 48 kHz, sin clipping; nivel medio entre −18 y −12 dB.
+- [ ] Fuente del editor a 16–18 pt; zoom del sistema al 100 %.
+- [ ] Notificaciones, Slack, correo y actualizaciones **desactivadas**.
+- [ ] Fondo sin ventanas personales; barra de tareas limpia.
+
+### 6.2 Material en pantalla
+
+- [ ] `V1` abierto y en verde.
+- [ ] `I1`, `I2`, `I3`, `I4` en pestañas, ya creados (no se escriben desde cero).
+- [ ] `I3` con el invariante `I1` visible.
+- [ ] Terminal en `runtime/` con `mvn test` ya ejecutado una vez.
+- [ ] `informe.md` y `protocolo.puml` generados y localizables.
+
+### 6.3 Tomas obligatorias
+
+- [ ] **Toma 1 — completa** (13:30). Es la que se entrega.
+- [ ] **Toma 2 — solo demo** (7:00–12:00). Respaldo si la toma 1 falla en el medio.
+- [ ] **Toma 3 — solo cierre** (12:00–14:45). Respaldo si se acaba el tiempo.
+- [ ] **Captura de seguridad** del diagnóstico `CF-003` con su testigo, en imagen fija.
+
+### 6.4 Contenido irrenunciable
+
+- [ ] **`CF-003` mostrado con el testigo completo** (`Ingreso → Triaje → Tratamiento`).
+      Es la evidencia más fuerte del video: no se recorta ni se resume.
+- [ ] La frase de complejidad (`O(|C|·(|S|+|T|))` y `|C| = Π|Dᵢ|`) dicha en voz alta.
+- [ ] La frontera decidible/indecidible (contexto finito vs. máquina de contadores).
+- [ ] `mvn test` en pantalla con `Tests run: 10, Failures: 0`.
+
+### 6.5 Tiempo por tramo (objetivo vs. límite)
+
+| Tramo | Objetivo | Límite | Si se pasa |
+|---|---|---|---|
+| 0:00–3:00 Planteamiento | 2:50 | 3:10 | recortar el ejemplo de deadlock real |
+| 3:00–7:00 Arquitectura | 3:40 | 4:10 | recortar el recorrido de Structure |
+| 7:00–12:00 Demo | 4:40 | 5:00 | recortar 9:10–9:50 (conflicto) |
+| 12:00–15:00 Cierre | 2:30 | 2:50 | recortar trabajo futuro a dos frases |
+
+**Regla:** si la suma supera 15:00, se recorta la demo, nunca el cierre ni el testigo.
+
+### 6.6 Post-grabación
+
+- [ ] Revisar que no se vea ninguna ruta con el nombre de usuario.
+- [ ] Verificar audio en los primeros y últimos 10 s.
+- [ ] Exportar a MP4 y comprobar duración exacta.
+- [ ] Subir y reproducir en streaming antes de entregar.
