@@ -120,4 +120,58 @@ class AnalizadorTest {
         assertTrue(md.contains("CON ERRORES"));
         assertTrue(md.contains("--administrar--> Tratamiento"));
     }
+
+    // ------------------------------------------------ boa-formacao (CF-02x)
+
+    @Test
+    @DisplayName("CF-020: referencia a estado inexistente no bloquea el grafo con deadlock inventado")
+    void cf020Dangling() {
+        var roto = new Modelo.ProtocoloM("X",
+                java.util.List.of(Fixtures.ini("A"), Fixtures.est("B")),
+                java.util.List.of(new Modelo.TransicionM("t", "A", "e", "NOPE", null, java.util.List.of())),
+                java.util.List.of(), java.util.List.of());
+        Analizador.Resultado r = analizador.analizar(roto);
+        assertTrue(r.contiene("CF-020"));
+        assertFalse(r.contiene("CF-001"));
+        assertFalse(r.ok());
+    }
+
+    @Test
+    @DisplayName("CF-000: protocolo sin estado inicial; CF-024: estados iniciales duplicados")
+    void cf000ycf024() {
+        var sinInicial = new Modelo.ProtocoloM("X",
+                java.util.List.of(Fixtures.est("A")), java.util.List.of(),
+                java.util.List.of(), java.util.List.of());
+        assertTrue(analizador.analizar(sinInicial).contiene("CF-000"));
+
+        var dosIniciales = new Modelo.ProtocoloM("X",
+                java.util.List.of(Fixtures.ini("A"), Fixtures.ini("B")), java.util.List.of(),
+                java.util.List.of(), java.util.List.of());
+        assertTrue(analizador.analizar(dosIniciales).contiene("CF-024"));
+    }
+
+    @Test
+    @DisplayName("CF-023: referencia invalida a variable")
+    void cf023() {
+        var m = new Modelo.ProtocoloM("X",
+                java.util.List.of(Fixtures.ini("A"), Fixtures.fin("B")),
+                java.util.List.of(new Modelo.TransicionM("t", "A", "e", "B",
+                        Fixtures.cmp("=", Fixtures.v("nope"), Fixtures.lit("1")), java.util.List.of())),
+                java.util.List.of(), java.util.List.of());
+        Analizador.Resultado r = analizador.analizar(m);
+        assertTrue(r.contiene("CF-023"));
+        assertFalse(r.contiene("CF-003")); // no inventar violacion por variable no resoluble
+    }
+
+    // ------------------------------------------- no determinismo tri-valorado
+
+    @Test
+    @DisplayName("DeterminismAnalyzer: CONFLICTO probado en I4, sin inventar certeza")
+    void determinismAnalyzer() {
+        var det = new DeterminismAnalyzer();
+        var conflictos = det.analizar(Fixtures.conflicto());
+        assertTrue(conflictos.stream().anyMatch(c -> c.compat() == DeterminismAnalyzer.Compat.CONFLICTO));
+        // I3 tiene una sola transicion desde cada estado con evento dado
+        assertTrue(det.analizar(Fixtures.invarianteViolado()).isEmpty());
+    }
 }
