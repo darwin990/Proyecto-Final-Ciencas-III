@@ -48,3 +48,8 @@ mps/**/out/
 Thumbs.db
 desktop.ini
 *.log
+
+# --- Backups / snapshots (no fuente) ---
+*.bak
+backups/
+Clinflow.zip
