@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="MPSProject">
+    <projectModules>
+      <modulePath path="$PROJECT_DIR$/languages/ClinFlow/ClinFlow.mpl" folder="" />
+      <modulePath path="$PROJECT_DIR$/solutions/clinflow.sandbox/clinflow.sandbox.msd" folder="" />
+      <modulePath path="$PROJECT_DIR$/solutions/clinflow.tests/clinflow.tests.msd" folder="" />
+    </projectModules>
+  </component>
+</project>
