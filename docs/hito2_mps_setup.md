@@ -170,7 +170,7 @@ concepto `Transicion`.
 ## Paso 5 — Constraints: scoping
 
 Abre `languages/clinflow/constraints` y añade una raíz `Constraints` para `Protocolo`.
-Dentro, una `ScopingRule` por referencia (el cuerpo es una expresión `SearchScope`; escribe
+Dentro, una `ReferentConstraint` por referencia (el cuerpo es una expresión `SearchScope`; escribe
 `ancestors<` y acepta el completado):
 
 ```

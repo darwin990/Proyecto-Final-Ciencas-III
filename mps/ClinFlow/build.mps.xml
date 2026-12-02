@@ -1,0 +1,40 @@
+<project name="ClinFlow" default="generate" basedir=".">
+
+  <!-- Verificado en MPS 2026.2: `generate` headless (equivalente a Ctrl+F9 en modelos,
+       sin GUI). Uso:
+         java -cp "<MPS>/lib/ant/lib/*;<MPS>/lib/util-8.jar" org.apache.tools.ant.Main \
+              -f mps/ClinFlow/build.mps.xml generate
+       o: powershell -File scripts/mps-rebuild.ps1 -->
+
+  <property name="mps_home" location="C:\Program Files\JetBrains\MPS 2026.2"/>
+  <property name="artifacts.mps" location="${mps_home}"/>
+  <property name="mps.ant.log" value="warn"/>
+
+  <path id="path.mps.ant.path">
+    <pathelement location="${artifacts.mps}/lib/ant/lib/ant-mps.jar"/>
+    <pathelement location="${artifacts.mps}/lib/util-8.jar"/>
+  </path>
+
+  <taskdef resource="jetbrains/mps/build/ant/antlib.xml" classpathref="path.mps.ant.path"/>
+
+  <generator-settings id="m2m-defaults" strictMode="true" parallelThreads="1"
+      inplaceTransform="false" warnWrongChild="true" createStaticRefs="true"
+      skipUnmodifiedModels="false"/>
+
+  <target name="generate" description="Reconstruir lenguaje ClinFlow (headless)">
+    <generate fork="true" logLevel="warn">
+      <settings refid="m2m-defaults"/>
+      <plugin path="${artifacts.mps}/plugins/mps-core" id="jetbrains.mps.core"/>
+      <chunk>
+        <module file="${basedir}/languages/ClinFlow/ClinFlow.mpl"/>
+      </chunk>
+      <jvmargs>
+        <arg value="-ea"/>
+        <arg value="-Xmx512m"/>
+        <arg value="-Djava.awt.headless=true"/>
+        <arg value="-Didea.system.path=${env.TEMP}/mps-system"/>
+      </jvmargs>
+      <macro name="mps_home" path="${mps_home}"/>
+    </generate>
+  </target>
+</project>

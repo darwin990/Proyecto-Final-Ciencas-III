@@ -66,7 +66,7 @@ El editor actual (`ClinFlow.editor`, `ConceptEditorDeclaration`) para `Transicio
 ### 3.2 Estado / EstadoInicial / EstadoFinal (3.2)
 - `Estado`: `CellModel_Property name`.
 - `EstadoInicial` (`extends Estado`): + `CellModel_Constant "«inicial»"`. Distinguir visualmente.
-- `EstadoFinal` (`extends Estado`): + `CellModel_Constant "«final»"`. (`name`, `resultado` no
+- `EstadoFinal` (`extends Estado`): + `CellModel_Constant "«final»"`. (`name`; `resultado` NO existe en `EstadoFinal` real � solo `name`. `resultado` no
   existe en `EstadoFinal` real; solo `name`.)
 - Registrar `ConceptEditorDeclaration` para `EstadoInicial`/`EstadoFinal`.
 
@@ -102,7 +102,7 @@ referencias; estilos `IndentLayout*`. No añadir conceptos si `Efecto`/`Literal`
 ## 4. Implementar **Constraints** (PRIORIDAD 2)
 
 `ClinFlow.constraints` está vacío. Usar `jetbrains.mps.lang.constraints` **real**. **No se
-escribe XML a mano.** Crear `Constraints` root por concepto; `ScopingRule`, `PropertyConstraint`,
+escribe XML a mano.** Crear `ConceptConstraints` root por concepto; `ReferentConstraint`, `PropertyConstraint`,
 `NodeConstraint` según autocompletado; `SearchScope` (`ancestors<C>`, `descendants<C>`,
 `parent`, `model`, `+`,`-`) **[verificar con autocompletado]**. Confirmar conceptos desde
 `jetbrains.mps.lang.constraints.jar` en `...\languages\languageDesign\`.
