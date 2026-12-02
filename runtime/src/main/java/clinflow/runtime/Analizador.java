@@ -83,6 +83,14 @@ public final class Analizador {
         }
 
         Resultado ejecutar() {
+            // boa-formacao ANTES do grafo: uma referencia pendente produziria
+            // deadlock inventado ou guarda sempre falsa. Se ha erro estrutural, nao analisa.
+            List<Diagnostico> problemas = WellFormedness.check(p);
+            if (WellFormedness.hasStructuralErrors(problemas)) {
+                problemas.sort(Comparator.comparing(Diagnostico::codigo).thenComparing(Diagnostico::nodo));
+                return new Resultado(problemas, List.of(), 0, 0, false, List.of());
+            }
+
             for (EstadoM e : p.estados()) {
                 estados.put(e.nombre(), e);
             }
@@ -173,7 +181,7 @@ public final class Analizador {
                 }
 
                 // P3: no determinismo (dos transiciones para el mismo evento)
-                Map<String, Long> porEvento = new java.util.TreeMap<>();
+                Map<String, Long> porEvento = new java.util.HashMap<>();
                 for (TransicionM t : habilitadas) {
                     porEvento.merge(t.evento(), 1L, Long::sum);
                 }
