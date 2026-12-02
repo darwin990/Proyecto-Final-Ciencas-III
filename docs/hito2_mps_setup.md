@@ -21,7 +21,7 @@
 3. El repo clonado; `runtime/` compila con `mvn -q test`.
 
 **Verificación:** `mvn -q -B -f runtime/pom.xml test` termina con
-`Tests run: 10, Failures: 0, Errors: 0`.
+`Tests run: 14, Failures: 0, Errors: 0`.
 
 ---
 
@@ -326,7 +326,7 @@ en el módulo del lenguaje (`Module Properties → Dependencies → Add`). Si el
 | 5 | Dos protocolos `A`/`B` | el completado no cruza referencias |
 | 6 | `Ctrl+F9` | genera `protocolo.json` y el informe |
 | 7 | `git status --short` | no muestra `source_gen/`, `classes_gen/`, `test_gen/` |
-| 8 | `mvn -q -B -f runtime/pom.xml test` | `Tests run: 10, Failures: 0` |
+| 8 | `mvn -q -B -f runtime/pom.xml test` | `Tests run: 14, Failures: 0` |
 
 ---
 

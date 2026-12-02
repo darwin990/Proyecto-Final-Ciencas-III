@@ -143,4 +143,4 @@ verificación manual documentada: es honesto y defendible en la defensa del proy
 - [ ] Los 5 tests de `CF-00x` pasan contra el sandbox.
 - [ ] `i5_guardaNoBooleana_debeFallar` pasa (el typesystem detecta `TS-01`).
 - [ ] La prueba de *scoping* queda documentada como manual si no se automatiza.
-- [ ] `mvn -q -B -f runtime/pom.xml test` sigue en verde (10 tests).
+- [ ] `mvn -q -B -f runtime/pom.xml test` sigue en verde (14 tests).

@@ -222,8 +222,8 @@ deducciones."
 #### 11:30–12:00 · Pruebas automatizadas (C)
 
 **Acción:** terminal, `mvn test`.
-**Resultado:** `Tests run: 10, Failures: 0, Errors: 0`.
-**Frase:** "Diez pruebas cubren las cuatro propiedades, el contrato de adaptación y los
+**Resultado:** `Tests run: 14, Failures: 0, Errors: 0`.
+**Frase:** "Catorce pruebas cubren las cuatro propiedades, boa-formación, no determinismo tri-valorado, el contrato de adaptación y los
 generadores. El caso `efectos`
 es el importante: demuestra que el razonador no da falsos positivos cuando el contexto
 evoluciona."
@@ -328,7 +328,7 @@ que son seguros."
       Es la evidencia más fuerte del video: no se recorta ni se resume.
 - [ ] La frase de complejidad (`O(|C|·(|S|+|T|))` y `|C| = Π|Dᵢ|`) dicha en voz alta.
 - [ ] La frontera decidible/indecidible (contexto finito vs. máquina de contadores).
-- [ ] `mvn test` en pantalla con `Tests run: 10, Failures: 0`.
+- [ ] `mvn test` en pantalla con `Tests run: 14, Failures: 0`.
 
 ### 6.5 Tiempo por tramo (objetivo vs. límite)
 

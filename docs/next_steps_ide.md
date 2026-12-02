@@ -15,7 +15,7 @@ No incluye el estudio previo ni la escritura del informe: eso ya está en `docs/
 2. Clonar el repo y verificar la base:
 
    ```bash
-   mvn -q -B -f runtime/pom.xml test     # debe dar 10 tests, 0 failures
+   mvn -q -B -f runtime/pom.xml test     # debe dar 14 tests, 0 failures
    ```
 
 3. Abrir `docs/hito2_mps_setup.md` y tenerlo a mano: es la receta de los pasos 1–8.
@@ -205,7 +205,7 @@ generados por los *links*.
 
 ## Definición de terminado (global)
 
-- [ ] `mvn -q -B -f runtime/pom.xml test` → `Tests run: 10, Failures: 0`.
+- [ ] `mvn -q -B -f runtime/pom.xml test` → `Tests run: 14, Failures: 0`.
 - [ ] `Ctrl+F9` en MPS sin errores.
 - [ ] `V1` válido y `I1`–`I4` con su `CF-00x` exacto.
 - [ ] `I5` no compila (`TS-01`).
