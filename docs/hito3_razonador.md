@@ -160,6 +160,12 @@ Ese camino **es la demostración**: el razonador no dice "puede fallar", exhibe 
 
 ## 4. Adaptador MPS
 
+> **Realidad del modelo (no diseño):** módulo `ClinFlow`, `Efecto.valor` es **hijo `Literal`**
+> (`ef.getValor().getValor()`), `ContextoClinico.tipo[1]` (no `tipos`), `Invariante` **sin
+> `descripcion`**, `Transicion.guarda`, `evento→Evento`. Detalle y discrepancias:
+> `docs/MPS_REAL_STATUS.md`. Sintaxis `getX()` **[verificar con autocompletado]**.
+> `MpsAdapter` **no compila aquí** (sin `MPS.OpenAPI` en el classpath); pendiente en MPS.
+
 En `clinflow.runtime` (dependencia del lenguaje), una clase que traduce el `SNode`:
 
 ```java

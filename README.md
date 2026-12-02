@@ -18,30 +18,38 @@ respecto del modelo. Ver `docs/hito1_propuesta.md` §5.
 .
 ├─ .gitignore                  # artefactos MPS + estado local del IDE
 ├─ README.md
+├─ Clinflow.zip                # snapshot de respaldo (no es fuente)
 ├─ guion_video.md              # guion del video técnico (12–15 min)
 ├─ docs/
-│  ├─ hito1_propuesta.md       # problema, pregunta, gramática abstracta, semántica formal
-│  ├─ hito2_mps.md             # Structure, Editor, Constraints, Typesystem, Sandbox
-│  └─ hito3_razonador.md       # algoritmos, Generator/TextGen, pruebas
-└─ mps/                        # proyecto MPS (se crea desde el IDE, ver abajo)
-   ├─ languages/clinflow/      # el lenguaje
-   ├─ solutions/clinflow.sandbox/   # modelos válidos e inválidos
-   └─ solutions/clinflow.runtime/   # librería Java del razonador
+│  ├─ MPS_REAL_STATUS.md       # estado REAL del proyecto MPS + verificacion
+│  ├─ hito1_propuesta.md
+│  ├─ hito2_mps.md
+│  ├─ hito3_razonador.md
+│  └─ ...
+├─ mps/ClinFlow/               # proyecto MPS REAL (JetBrains MPS 2026.2)
+│  ├─ .mps/                    # modules.xml + estado local (workspace.xml ignorado)
+│  ├─ languages/ClinFlow/      # módulo Language "ClinFlow"
+│  └─ solutions/clinflow.sandbox/ + solutions/clinflow.tests/
+└─ runtime/                    # librería Java del razonador (Maven, verificada)
 ```
 
 > `mps/` se versiona completo **excepto** lo que excluye `.gitignore`.
-> Nunca commitees `source_gen/`, `classes_gen/` ni `test_gen/`.
+> Nunca commitees `source_gen/`, `classes_gen/`, `test_gen/`, `**/.mps/workspace.xml`.
+> `*.mps`, `*.mpsr`, `*.msd` y `lib/*.jar` SÍ son fuente.
 
-## Puesta en marcha
+## Puesta en marcha (proyecto MPS ya existente)
 
-1. Instala **JetBrains MPS** (usa la misma versión en todo el equipo; fija la versión en
-   el README del repo cuando la elijas).
-2. `File → New Project` → *Empty project* dentro de `mps/`.
-3. `File → New → Language` con nombre `clinflow` (namespace `clinflow`).
-4. Crea la solución `clinflow.runtime` (Java) y la solución `clinflow.sandbox`.
-5. Importa el lenguaje `clinflow` en `clinflow.sandbox` (`Model Properties → Used Languages`).
-6. Genera con `Build → Rebuild Project` y verifica que `source_gen/` aparece **ignorado**
+1. Instala **JetBrains MPS 2026.2** (la versión usada por el proyecto).
+2. `File → Open Project` y elige `mps/ClinFlow`.   *(No hay que crear nada.)*
+3. `Build → Rebuild Project`; verifica que `source_gen/` y `classes_gen/` aparecen **ignorados**
    por `git status`.
+4. Abre `solutions/clinflow.sandbox`.
+5. Detalle honesto del estado real (qué está implementado, qué falta, discrepancias):
+   **`docs/MPS_REAL_STATUS.md`**.
+
+**Estado real (no hipotético):** Structure (15 conceptos) completa; Editor parcial;
+**Constraints, Typesystem y Behavior vacíos**; Generator stub; sandbox incompleto.
+El razonador funciona como biblioteca Java verificada (`mvn test`, 14 tests).
 
 ## Repositorio Git
 
