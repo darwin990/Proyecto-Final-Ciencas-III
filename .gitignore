@@ -53,3 +53,7 @@ desktop.ini
 *.bak
 backups/
 Clinflow.zip
+
+# --- Markdown: solo se versiona el README principal ---
+*.md
+!README.md

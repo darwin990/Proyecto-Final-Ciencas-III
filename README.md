@@ -1,5 +1,11 @@
 # ClinFlow — DSL de protocolos asistenciales con razonador formal
 
+
+## Autores
+
+- **Julián Olaya** — código 20181020070 
+- **Néstor Alejandro Morales Martínez** — código 20212020065 
+
 Proyecto de Teoría de la Computación: un DSL implementado en **JetBrains MPS** para
 especificar protocolos asistenciales (flujos de estados con guardas e invariantes) y un
 **razonador** que demuestra propiedades sobre el modelo: alcanzabilidad, *deadlocks*,
@@ -65,3 +71,8 @@ git commit -m "chore: estructura inicial del proyecto"
 2. `docs/hito2_mps.md` — cómo se construye el lenguaje (con snippets).
 3. `docs/hito3_razonador.md` — los algoritmos y las pruebas.
 4. `guion_video.md` — qué decir y qué mostrar en cada minuto.
+
+## Autores
+
+- **Julián Olaya** — código 20181020070 
+- **Néstor Alejandro Morales Martínez** — código 20212020065 

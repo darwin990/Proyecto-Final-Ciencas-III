@@ -6,7 +6,7 @@ ACCENT = RGBColor(0x1F, 0x3A, 0x5F)
 INK = RGBColor(0x1A, 0x1A, 0x1A)
 
 slides = [
-    ("ClinFlow", "DSL de protocolos asistenciales con razonador formal\nJetBrains MPS 2026.2 · [COMPLETAR POR EL EQUIPO]"),
+    ("ClinFlow", "DSL de protocolos asistenciales con razonador formal\nJetBrains MPS 2026.2 · Julián Olaya (20181020070) · Néstor Alejandro Morales Martínez (20212020065)"),
     ("Problema", "Protocolos en prosa/genérico. Transiciones inválidas · referencias inconsistentes · estados inaccesibles · bloqueos · no determinismo · invariantes violadas. No razonan sobre todos los caminos."),
     ("Justificación del DSL", "Sintaxis específica del dominio: más comprensible + verificable. Autómata finito + guardas sobre contexto finito. (MPS-nativo parcial; runtime verificado.)"),
     ("Pregunta de investigación y objetivos", "¿Cómo un DSL de autómatas finitos + contexto finito facilita detectar inalcanzables, bloqueos, conflictos e invariantes con solidez? · Objetivo general + 5 específicos · no reclamar lo no verificado."),
